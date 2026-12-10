@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trouve le Vilain — Davy Jones &amp; Le Hollandais Volant</title>
+  <!-- Polices optionnelles avec secours élégants intégrés -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       VARIABLES & SYSTÈME DE DESIGN ABYSSAL
+       ========================================================================== */
+    :root {
+      --bg-abyss-deep: #040b11;
+      --bg-abyss-mid: #091722;
+      --bg-card: rgba(9, 23, 34, 0.88);
+      --bg-card-inner: rgba(4, 11, 17, 0.86);
+      --gold-aged: #d4af37;
+      --gold-light: #f3dc8a;
+      --gold-dark: #8c6d1f;
+      --ghost-green: #2ee6a6;
+      --ghost-green-dim: rgba(46, 230, 166, 0.16);
+      --alert-red: #ff4d4d;
+      --alert-orange: #ff8c42;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-abyss-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(16, 48, 66, 0.72) 0%, transparent 62%),
+        radial-gradient(circle at 12% 85%, rgba(46, 230, 166, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 88% 20%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-abyss-mid) 0%, var(--bg-abyss-deep) 100%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--ghost-green);
+      color: var(--bg-abyss-deep);
+    }
+
+    /* ==========================================================================
+       ARRIÈRE-PLAN ANIMÉ : EMBRUNS & BULLES BIOLUMINESCENTES
+       ========================================================================== */
+    .ocean-mist {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(46, 230, 166, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 75% 70%, rgba(14, 116, 144, 0.1) 0%, transparent 50%);
+      animation: mistSway 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistSway {
+      0% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.75; }
+      100% { transform: scale(1.06) translate3d(-12px, -10px, 0); opacity: 1; }
+    }
+
+    .particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .abyss-particle {
+      position: absolute;
+      bottom: -16px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: bubbleFloat linear infinite;
+    }
+
+    @keyframes bubbleFloat {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.75;
+      }
+      82% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(18px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.55); opacity: 0.35; }
+    }
+
+    @keyframes davyGlow {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(46, 230, 166, 0.25)); }
+      50% { filter: drop-shadow(0 0 24px rgba(46, 230, 166, 0.45)); }
+    }
+
+    /* ==========================================================================
+       CONTENEUR PRINCIPAL MOBILE-FIRST
+       ========================================================================== */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       1. BANDEAU SUPÉRIEUR : MALÉDICTION DES SEPT MERS
+       ========================================================================== */
+    .top-banner {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(46, 230, 166, 0.32);
+      border-radius: 1.15rem;
+      padding: 0.85rem 1rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(46, 230, 166, 0.08);
+    }
+
+    .banner-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ghost-green);
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .live-dot {
+      position: relative;
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ghost-green);
+      box-shadow: 0 0 10px var(--ghost-green);
+      flex-shrink: 0;
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ghost-green);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    .banner-tag {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      white-space: nowrap;
+    }
+
+    .banner-sub {
+      margin-top: 0.55rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .banner-status {
+      color: var(--gold-aged);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       2. CARTE HÉRO : EMBLÈME SVG DAVY JONES & BRIEFING
+       ========================================================================== */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(11, 28, 41, 0.94) 0%, rgba(6, 16, 24, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 1.65rem;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ghost-green), var(--gold-aged), var(--ghost-green), transparent);
+    }
+
+    .emblem-frame {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 1rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at 50% 45%, #0e2838 0%, #03090f 85%);
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 0 24px rgba(46, 230, 166, 0.16),
+        0 0 32px rgba(46, 230, 166, 0.22);
+      animation: davyGlow 4.5s ease-in-out infinite;
+    }
+
+    .emblem-svg {
+      width: 170px;
+      height: 170px;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-aged);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 6.8vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 2px 18px rgba(46, 230, 166, 0.32);
+    }
+
+    .hero-title span {
+      color: var(--ghost-green);
+    }
+
+    .briefing-box {
+      margin-top: 1.15rem;
+      background: var(--bg-card-inner);
+      border: 1px solid rgba(46, 230, 166, 0.22);
+      border-radius: 1.15rem;
+      padding: 1rem 1.05rem;
+      text-align: left;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .briefing-box p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .briefing-box strong.gold {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .briefing-box strong.ghost {
+      color: var(--ghost-green);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       3. TROIS CARTES D'OBJECTIFS NUMÉROTÉES (01, 02, 03)
+       ========================================================================== */
+    .objectives-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 0.25rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-aged);
+    }
+
+    .section-heading::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-aged);
+      box-shadow: 0 0 8px var(--gold-aged);
+    }
+
+    .objective-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .objective-card:hover {
+      border-color: rgba(46, 230, 166, 0.45);
+    }
+
+    .objective-badge {
+      flex-shrink: 0;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(46, 230, 166, 0.14));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      color: var(--ghost-green);
+    }
+
+    .objective-num {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+
+    .objective-badge svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    .objective-content h3 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .objective-content p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       4. ENCART D'ALERTE INTER-TABLES (#ff4d4d / #ff8c42)
+       ========================================================================== */
+    .alert-box {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.55) 0%, rgba(67, 20, 7, 0.65) 50%, rgba(9, 23, 34, 0.95) 100%);
+      border: 2px solid var(--alert-red);
+      border-radius: 1.25rem;
+      padding: 1.1rem 1.15rem;
+      box-shadow:
+        0 0 28px rgba(255, 77, 77, 0.28),
+        inset 0 0 18px rgba(255, 140, 66, 0.12);
+    }
+
+    .alert-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--alert-orange);
+    }
+
+    .alert-header svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      color: var(--alert-red);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .alert-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffd6d6;
+      line-height: 1.35;
+    }
+
+    .alert-text {
+      font-size: 0.9rem;
+      color: #fff1f2;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .alert-text strong.underline-red {
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: var(--alert-red);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .alert-text strong.gold-highlight {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       5. BOUTON INTERACTIF & ÉTAT CONFIRMÉ
+       ========================================================================== */
+    .action-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.25rem;
+    }
+
+    .cta-button {
+      width: 100%;
+      padding: 1.05rem 1.25rem;
+      border-radius: 1.15rem;
+      border: 1.5px solid var(--gold-light);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-aged) 52%, #b88f22 100%);
+      color: #040b11;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 8px 26px rgba(212, 175, 55, 0.35),
+        0 0 18px rgba(46, 230, 166, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.25s ease, filter 0.2s ease, background 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-button:hover {
+      filter: brightness(1.07);
+      box-shadow:
+        0 10px 30px rgba(212, 175, 55, 0.48),
+        0 0 24px rgba(46, 230, 166, 0.35);
+    }
+
+    .cta-button:active {
+      transform: scale(0.98);
+    }
+
+    .cta-button.is-confirmed {
+      background: linear-gradient(135deg, #0b2936 0%, #071923 100%);
+      color: var(--ghost-green);
+      border-color: var(--ghost-green);
+      box-shadow: 0 0 28px rgba(46, 230, 166, 0.34);
+    }
+
+    .confirm-banner {
+      display: none;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      background: rgba(46, 230, 166, 0.14);
+      border: 1px solid rgba(46, 230, 166, 0.55);
+      color: #a7f3d0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(46, 230, 166, 0.2);
+      animation: fadeSlideIn 0.35s ease forwards;
+    }
+
+    .confirm-banner.is-visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       PIED DE PAGE
+       ========================================================================== */
+    .page-footer {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       ACCESSIBILITÉ : RÉDUCTION DES MOUVEMENTS
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .ocean-mist,
+      .abyss-particle,
+      .live-dot::after,
+      .emblem-frame,
+      .confirm-banner {
+        animation: none !important;
+      }
+      .cta-button,
+      .objective-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Brume abyssale et conteneur de bulles bioluminescentes -->
+  <div class="ocean-mist" aria-hidden="true"></div>
+  <div id="particlesLayer" class="particles-layer" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- 1. BANDEAU SUPÉRIEUR : MALÉDICTION DES SEPT MERS -->
+    <header class="top-banner">
+      <div class="banner-main">
+        <div class="banner-left">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>MALÉDICTION DES SEPT MERS • LE HOLLANDAIS VOLANT</span>
+        </div>
+        <span class="banner-tag">ABYSSES</span>
+      </div>
+      <div class="banner-sub">
+        <span>ÉQUIPAGE DE LA PERLE • PAVILLON LIBRE</span>
+        <span class="banner-status">● PÉRIL EN MER</span>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <!-- 2. CARTE HÉRO : EMBLÈME SVG DÉTAILLÉ DE DAVY JONES (170x170 px) -->
+      <section class="hero-card">
+        <div class="emblem-frame">
+          <svg
+            class="emblem-svg"
+            viewBox="0 0 170 170"
+            width="170"
+            height="170"
+            role="img"
+            aria-label="Emblème de Davy Jones : capitaine maudit devant une barre de navire et deux sabres croisés, coiffé d'un tricorne usé couvert de bernaches, coquillages et algues, visage marin texturé et épaisse barbe de tentacules de pieuvre avec ventouses"
+          >
+            <defs>
+              <!-- Halo spectral vert abyssal -->
+              <radialGradient id="spectralAbyssHalo" cx="50%" cy="48%" r="50%">
+                <stop offset="0%" stop-color="#2ee6a6" stop-opacity="0.42" />
+                <stop offset="58%" stop-color="#0d9488" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#040b11" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Bois sombre de la barre de navire -->
+              <linearGradient id="darkHelmWood" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4a3525" />
+                <stop offset="50%" stop-color="#2c1e14" />
+                <stop offset="100%" stop-color="#18100a" />
+              </linearGradient>
+
+              <!-- Acier vieilli des sabres d'abordage -->
+              <linearGradient id="cutlassBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <!-- Or vieilli pour gardes et détails -->
+              <linearGradient id="agedGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3dc8a" />
+                <stop offset="50%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#7c5e14" />
+              </linearGradient>
+
+              <!-- Feutre/cuir usé du grand tricorne maudit -->
+              <linearGradient id="cursedTricorn" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#25343d" />
+                <stop offset="55%" stop-color="#142027" />
+                <stop offset="100%" stop-color="#091116" />
+              </linearGradient>
+
+              <!-- Peau marine bleu-gris/verdâtre de Davy Jones -->
+              <linearGradient id="davyMarineSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7a999e" />
+                <stop offset="48%" stop-color="#537278" />
+                <stop offset="85%" stop-color="#375157" />
+                <stop offset="100%" stop-color="#22363b" />
+              </linearGradient>
+
+              <!-- Dégradés des tentacules de pieuvre -->
+              <linearGradient id="tentacleMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5b7d82" />
+                <stop offset="50%" stop-color="#3a595e" />
+                <stop offset="100%" stop-color="#1d3338" />
+              </linearGradient>
+
+              <linearGradient id="tentacleDeep" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#426368" />
+                <stop offset="100%" stop-color="#17282c" />
+              </linearGradient>
+            </defs>
+
+            <!-- Halo spectral vert abyssal -->
+            <circle cx="85" cy="85" r="82" fill="url(#spectralAbyssHalo)" />
+
+            <!-- ==============================================================
+                 ARRIÈRE-PLAN : SABRES D'ABORDAGE CROISÉS & BARRE DE NAVIRE
+                 ============================================================== -->
+            <!-- Sabres d'abordage croisés -->
+            <g>
+              <!-- Lame 1 (haut-gauche vers bas-droite) -->
+              <path d="M22 25 Q86 78 148 145 L142 150 Q78 86 18 29 Z" fill="url(#cutlassBlade)" stroke="#0f172a" stroke-width="0.9" />
+              <path d="M29 44 Q38 33 46 28" fill="none" stroke="url(#agedGold)" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="19" cy="24" r="3.2" fill="url(#agedGold)" />
+
+              <!-- Lame 2 (haut-droite vers bas-gauche) -->
+              <path d="M148 25 Q84 78 22 145 L28 150 Q92 86 152 29 Z" fill="url(#cutlassBlade)" stroke="#0f172a" stroke-width="0.9" />
+              <path d="M141 44 Q132 33 124 28" fill="none" stroke="url(#agedGold)" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="151" cy="24" r="3.2" fill="url(#agedGold)" />
+            </g>
+
+            <!-- Roue / Barre de navire en bois sombre -->
+            <g opacity="0.92">
+              <!-- Poignées extérieures de la barre -->
+              <line x1="85" y1="11" x2="85" y2="159" stroke="url(#darkHelmWood)" stroke-width="4.2" stroke-linecap="round" />
+              <line x1="11" y1="85" x2="159" y2="85" stroke="url(#darkHelmWood)" stroke-width="4.2" stroke-linecap="round" />
+              <line x1="33" y1="33" x2="137" y2="137" stroke="url(#darkHelmWood)" stroke-width="3.8" stroke-linecap="round" />
+              <line x1="137" y1="33" x2="33" y2="137" stroke="url(#darkHelmWood)" stroke-width="3.8" stroke-linecap="round" />
+              <!-- Embouts dorés sur les poignées -->
+              <circle cx="85" cy="12" r="2.2" fill="#d4af37" />
+              <circle cx="85" cy="158" r="2.2" fill="#d4af37" />
+              <circle cx="12" cy="85" r="2.2" fill="#d4af37" />
+              <circle cx="158" cy="85" r="2.2" fill="#d4af37" />
+              <!-- Jante circulaire en bois sombre cerclée de laiton vieilli -->
+              <circle cx="85" cy="85" r="56" fill="none" stroke="url(#darkHelmWood)" stroke-width="7.5" />
+              <circle cx="85" cy="85" r="59.5" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.1" />
+              <circle cx="85" cy="85" r="52" fill="none" stroke="rgba(46,230,166,0.35)" stroke-width="1" />
+            </g>
+
+            <!-- ==============================================================
+                 VISAGE & CHAPEAU MAUDIT DE DAVY JONES
+                 ============================================================== -->
+            <!-- Tentacules arrière (profondeur de la barbe de pieuvre) -->
+            <g>
+              <path d="M56 96 C40 108, 34 130, 44 146 C48 136, 48 120, 61 107 Z" fill="url(#tentacleDeep)" stroke="#132226" stroke-width="1" />
+              <path d="M114 96 C130 108, 136 130, 126 146 C122 136, 122 120, 109 107 Z" fill="url(#tentacleDeep)" stroke="#132226" stroke-width="1" />
+              <path d="M64 104 C54 122, 53 144, 63 158 C66 146, 66 128, 72 110 Z" fill="url(#tentacleDeep)" stroke="#132226" stroke-width="1" />
+              <path d="M106 104 C116 122, 117 144, 107 158 C104 146, 104 128, 98 110 Z" fill="url(#tentacleDeep)" stroke="#132226" stroke-width="1" />
+            </g>
+
+            <!-- Crâne / Haut du visage marin bleu-gris/verdâtre -->
+            <path
+              d="M56 64
+                 C56 48, 114 48, 114 64
+                 L112 88
+                 C109 102, 97 109, 85 109
+                 C73 109, 61 102, 58 88 Z"
+              fill="url(#davyMarineSkin)"
+              stroke="#1a2c30"
+              stroke-width="1.3"
+            />
+
+            <!-- Texture marine, sillons et bernaches/crustacés incrustés sur les joues -->
+            <g>
+              <!-- Sillons de peau marine -->
+              <path d="M61 82 Q66 88 64 95" fill="none" stroke="#22363b" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M109 82 Q104 88 106 95" fill="none" stroke="#22363b" stroke-width="1.3" stroke-linecap="round" />
+              <!-- Bernaches incrustées sur la joue gauche -->
+              <circle cx="63" cy="84" r="2.6" fill="#9fb5b0" stroke="#22363b" stroke-width="0.9" />
+              <circle cx="63" cy="84" r="1" fill="#1a2c30" />
+              <circle cx="67" cy="88" r="2.1" fill="#89a19c" stroke="#22363b" stroke-width="0.8" />
+              <circle cx="67" cy="88" r="0.8" fill="#1a2c30" />
+              <!-- Bernaches incrustées sur la joue droite -->
+              <circle cx="107" cy="83" r="2.8" fill="#9fb5b0" stroke="#22363b" stroke-width="0.9" />
+              <circle cx="107" cy="83" r="1.1" fill="#1a2c30" />
+              <circle cx="103" cy="88" r="2" fill="#89a19c" stroke="#22363b" stroke-width="0.8" />
+              <circle cx="103" cy="88" r="0.8" fill="#1a2c30" />
+            </g>
+
+            <!-- Grand tricorne usé, cabossé et déformé de capitaine maudit -->
+            <g>
+              <!-- Calotte déformée du tricorne -->
+              <path
+                d="M52 54 C54 34, 71 27, 86 28 C101 29, 115 36, 118 54 Z"
+                fill="url(#cursedTricorn)"
+                stroke="#374c54"
+                stroke-width="1.2"
+              />
+              <!-- Large bord cabossé et asymétrique du tricorne -->
+              <path
+                d="M22 57
+                   C31 45, 45 36, 61 42
+                   C72 46, 78 44, 85 43
+                   C93 42, 101 46, 112 40
+                   C126 33, 141 44, 148 56
+                   C134 63, 116 61, 102 58
+                   C91 56, 79 56, 68 58
+                   C53 61, 35 63, 22 57 Z"
+                fill="url(#cursedTricorn)"
+                stroke="url(#agedGold)"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <!-- Repli interne cabossé et coutures usées -->
+              <path
+                d="M36 53 C53 47, 68 50, 85 49 C102 48, 118 51, 134 52"
+                fill="none"
+                stroke="rgba(212,175,55,0.5)"
+                stroke-width="1.2"
+                stroke-dasharray="5 3"
+              />
+              <!-- Entaille / déchirure sur le bord gauche du chapeau -->
+              <path d="M35 46 L40 51 L43 45" fill="#040b11" stroke="#374c54" stroke-width="0.9" />
+
+              <!-- Coquillages, bernaches et algues marines tombantes sur le tricorne -->
+              <!-- Grappe de bernaches à gauche -->
+              <circle cx="48" cy="49" r="3.4" fill="#a8beb8" stroke="#18272b" stroke-width="1" />
+              <circle cx="48" cy="49" r="1.3" fill="#0e181b" />
+              <circle cx="54" cy="51" r="2.7" fill="#8ca6a0" stroke="#18272b" stroke-width="0.9" />
+              <circle cx="54" cy="51" r="1" fill="#0e181b" />
+              <circle cx="44" cy="53" r="2.2" fill="#9fb5b0" stroke="#18272b" stroke-width="0.8" />
+
+              <!-- Coquillage spirale / crustacé à droite -->
+              <path d="M116 44 C122 41, 127 46, 124 51 C121 54, 115 52, 115 48 C115 46, 118 45, 120 47" fill="#b8c9c2" stroke="#18272b" stroke-width="1" />
+              <circle cx="111" cy="51" r="2.5" fill="#8ca6a0" stroke="#18272b" stroke-width="0.9" />
+              <circle cx="111" cy="51" r="0.9" fill="#0e181b" />
+
+              <!-- Algues marines gluantes tombant du chapeau -->
+              <path d="M40 58 Q36 69 41 78 Q38 84 42 89" fill="none" stroke="#1f5e4d" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 58 Q47 67 43 74" fill="none" stroke="#2ee6a6" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+              <path d="M128 57 Q133 68 127 79 Q131 85 126 91" fill="none" stroke="#1f5e4d" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M123 58 Q120 66 124 73" fill="none" stroke="#2ee6a6" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+            </g>
+
+            <!-- Arcade sourcilière sévère, plissée et menaçante -->
+            <g>
+              <!-- Plis du front / glabelle -->
+              <path d="M81 59 L82 66 M89 59 L88 66 M85 60 L85 65" stroke="#162529" stroke-width="1.4" stroke-linecap="round" />
+              <!-- Arcades sourcilières lourdes et tombantes -->
+              <path d="M62 65 Q72 62 81 69" fill="none" stroke="#122024" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M108 65 Q98 62 89 69" fill="none" stroke="#122024" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M63 63.5 Q72 60.5 80 67" fill="none" stroke="#8aa8ad" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M107 63.5 Q98 60.5 90 67" fill="none" stroke="#8aa8ad" stroke-width="1.1" stroke-linecap="round" />
+            </g>
+
+            <!-- Yeux sombres profondément enfoncés avec regard perçant -->
+            <g>
+              <!-- Orbites sombres creusées -->
+              <ellipse cx="72" cy="72" rx="7" ry="4.5" fill="#0d181c" />
+              <ellipse cx="98" cy="72" rx="7" ry="4.5" fill="#0d181c" />
+              <!-- Blanc d'œil ombré et iris perçant -->
+              <ellipse cx="72" cy="72" rx="4.6" ry="2.7" fill="#cbd5e1" />
+              <ellipse cx="98" cy="72" rx="4.6" ry="2.7" fill="#cbd5e1" />
+              <circle cx="72.5" cy="72" r="2.2" fill="#0f292e" />
+              <circle cx="97.5" cy="72" r="2.2" fill="#0f292e" />
+              <circle cx="72.5" cy="72" r="1.1" fill="#020608" />
+              <circle cx="97.5" cy="72" r="1.1" fill="#020608" />
+              <!-- Reflet perçant bioluminescent -->
+              <circle cx="71.6" cy="71.2" r="0.85" fill="#2ee6a6" />
+              <circle cx="96.6" cy="71.2" r="0.85" fill="#2ee6a6" />
+            </g>
+
+            <!-- Arête nasale marine et narines creusées -->
+            <path d="M85 68 L83 80 L87 80 Z" fill="#3a565c" stroke="#1a2c30" stroke-width="0.9" />
+
+            <!-- ==============================================================
+                 ÉPAISSE BARBE DE TENTACULES DE PIEUVRE SINUEUX & VENTOUSES
+                 ============================================================== -->
+            <g>
+              <!-- Tentacule latéral gauche sinueux -->
+              <path
+                d="M61 88 C45 96, 38 114, 46 132 C50 140, 56 144, 53 151 C60 147, 61 137, 56 128 C51 117, 55 104, 67 96 Z"
+                fill="url(#tentacleMain)"
+                stroke="#132226"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Ventouses sur tentacule latéral gauche -->
+              <circle cx="48" cy="109" r="1.6" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="47" cy="116" r="1.8" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="49" cy="123" r="1.6" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="52" cy="130" r="1.4" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+
+              <!-- Tentacule latéral droit sinueux -->
+              <path
+                d="M109 88 C125 96, 132 114, 124 132 C120 140, 114 144, 117 151 C110 147, 109 137, 114 128 C119 117, 115 104, 103 96 Z"
+                fill="url(#tentacleMain)"
+                stroke="#132226"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Ventouses sur tentacule latéral droit -->
+              <circle cx="122" cy="109" r="1.6" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="123" cy="116" r="1.8" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="121" cy="123" r="1.6" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="118" cy="130" r="1.4" fill="#9cc2bd" stroke="#1d3338" stroke-width="0.7" />
+
+              <!-- Tentacule central-gauche épais enroulé -->
+              <path
+                d="M68 91 C59 107, 58 128, 67 146 C71 153, 76 157, 73 163 C80 159, 81 149, 76 140 C70 127, 71 110, 77 94 Z"
+                fill="url(#tentacleMain)"
+                stroke="#132226"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Rangée de ventouses central-gauche -->
+              <circle cx="65" cy="112" r="1.7" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="64" cy="120" r="1.9" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="66" cy="128" r="1.8" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="69" cy="136" r="1.6" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="72" cy="144" r="1.3" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+
+              <!-- Tentacule central-droit épais enroulé -->
+              <path
+                d="M102 91 C111 107, 112 128, 103 146 C99 153, 94 157, 97 163 C90 159, 89 149, 94 140 C100 127, 99 110, 93 94 Z"
+                fill="url(#tentacleMain)"
+                stroke="#132226"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Rangée de ventouses central-droit -->
+              <circle cx="105" cy="112" r="1.7" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="106" cy="120" r="1.9" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="104" cy="128" r="1.8" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="101" cy="136" r="1.6" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="98" cy="144" r="1.3" fill="#a8ccc7" stroke="#1d3338" stroke-width="0.7" />
+
+              <!-- Tentacule médian central entrelacé -->
+              <path
+                d="M78 93 C76 112, 81 131, 85 150 C86 156, 84 162, 86 166 C91 160, 92 150, 90 140 C88 124, 91 108, 91 93 Z"
+                fill="#4d7075"
+                stroke="#132226"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Ventouses sur tentacule médian -->
+              <circle cx="83" cy="110" r="1.7" fill="#b4d6d1" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="84" cy="119" r="1.9" fill="#b4d6d1" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="85" cy="128" r="1.8" fill="#b4d6d1" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="86" cy="137" r="1.6" fill="#b4d6d1" stroke="#1d3338" stroke-width="0.7" />
+              <circle cx="87" cy="146" r="1.3" fill="#b4d6d1" stroke="#1d3338" stroke-width="0.7" />
+
+              <!-- Replis charnus autour de la bouche formant la naissance des tentacules -->
+              <path
+                d="M66 87 Q76 83 85 87 Q94 83 104 87"
+                fill="none"
+                stroke="#1a2c30"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <p class="hero-subtitle">
+          Table des Sept Mers — Contre Davy Jones &amp; le Hollandais Volant
+        </p>
+
+        <h1 class="hero-title">
+          TROUVE LE <span>VILAIN</span>
+        </h1>
+
+        <!-- 3. BRIEFING NARRATIF -->
+        <div class="briefing-box">
+          <p>
+            Salut flibustiers ! Vous naviguez sous la bannière des <strong class="gold">mers libres</strong>.
+            Une ombre venue des abysses a jeté l’ancre parmi vous : un émissaire du <strong class="ghost">Hollandais Volant</strong> — <strong class="gold">Davy Jones en personne</strong> — s’est infiltré à votre table pour entraîner votre équipage dans les profondeurs.
+            Démasquez-le avant que la malédiction du <strong class="ghost">Hollandais Volant</strong> ne se referme sur vous et éliminez-le !
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. TROIS CARTES D'OBJECTIFS NUMÉROTÉES (01, 02, 03) -->
+      <section class="objectives-section" aria-labelledby="objectivesHeading">
+        <h2 id="objectivesHeading" class="section-heading">
+          Code de l'Équipage • Vos 3 Objectifs
+        </h2>
+
+        <!-- Objectif 01 -->
+        <article class="objective-card">
+          <div class="objective-badge">
+            <span class="objective-num">01</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="objective-content">
+            <h3>Guettez chaque faux-pas</h3>
+            <p>Observez les regards fuyants, les excuses douteuses et tout comportement suspect autour de la table.</p>
+          </div>
+        </article>
+
+        <!-- Objectif 02 -->
+        <article class="objective-card">
+          <div class="objective-badge">
+            <span class="objective-num">02</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+            </svg>
+          </div>
+          <div class="objective-content">
+            <h3>Serrez-vous les coudes</h3>
+            <p>Échangez vos soupçons entre matelots fidèles et recoupez vos indices avant que le Hollandais Volant ne frappe.</p>
+          </div>
+        </article>
+
+        <!-- Objectif 03 -->
+        <article class="objective-card">
+          <div class="objective-badge">
+            <span class="objective-num">03</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+            </svg>
+          </div>
+          <div class="objective-content">
+            <h3>Démasquez Davy Jones</h3>
+            <p>Identifiez le capitaine maudit des abysses et éliminez-le avant la fin de la traversée.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. ENCART D'ALERTE INTER-TABLES -->
+      <aside class="alert-box" role="alert">
+        <div class="alert-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+          <span class="alert-title">
+            RÈGLE D'OR DES MERS — NE COLLABOREZ PAS AVEC LES AUTRES TABLES
+          </span>
+        </div>
+        <p class="alert-text">
+          <strong class="underline-red">Attention : ne partagez aucun indice et ne collaborez pas avec les autres tables !</strong>
+          Si les autres équipages échouent à démasquer leur propre vilain, vous décrocherez un <strong class="gold-highlight">avantage décisif</strong> pour la suite du jeu.
+        </p>
+      </aside>
+
+      <!-- 6. BOUTON INTERACTIF EN BAS DE PAGE -->
+      <div class="action-area">
+        <button id="defyDutchmanBtn" class="cta-button" type="button">
+          Prêt à défier le Hollandais Volant
+        </button>
+
+        <div id="confirmBanner" class="confirm-banner" role="status" aria-live="polite">
+          ⚓ Cap maintenu ! L'équipage est paré à démasquer Davy Jones et repousser le Hollandais Volant.
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      LE HOLLANDAIS VOLANT RÔDE DANS LES ABYSSES • GARDEZ LE CAP
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Génération des bulles bioluminescentes vert émeraude et reflets dorés
+      try {
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const particlesLayer = document.getElementById('particlesLayer');
+
+        if (particlesLayer && !prefersReducedMotion) {
+          const particleCount = 24;
+          for (let i = 0; i < particleCount; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'abyss-particle';
+
+            const size = (Math.random() * 3.8 + 1.8).toFixed(1);
+            const left = (Math.random() * 100).toFixed(1);
+            const duration = (Math.random() * 10 + 8).toFixed(1);
+            const delay = (Math.random() * -16).toFixed(1);
+            const isGold = i % 5 === 0;
+
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${left}%`;
+            dot.style.animationDuration = `${duration}s`;
+            dot.style.animationDelay = `${delay}s`;
+
+            if (isGold) {
+              dot.style.backgroundColor = 'rgba(212, 175, 55, 0.52)';
+              dot.style.boxShadow = '0 0 8px rgba(212, 175, 55, 0.45)';
+            } else {
+              dot.style.backgroundColor = 'rgba(46, 230, 166, 0.55)';
+              dot.style.boxShadow = '0 0 9px rgba(46, 230, 166, 0.5)';
+            }
+
+            particlesLayer.appendChild(dot);
+          }
+        }
+      } catch (err) {
+        console.error('Erreur lors de l’initialisation des particules :', err);
+      }
+
+      // 2. Interaction du bouton "Prêt à défier le Hollandais Volant"
+      const defyBtn = document.getElementById('defyDutchmanBtn');
+      const confirmBanner = document.getElementById('confirmBanner');
+
+      if (defyBtn && confirmBanner) {
+        defyBtn.addEventListener('click', () => {
+          try {
+            // Retour haptique léger sur mobile si supporté
+            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+              navigator.vibrate([35, 30, 50]);
+            }
+
+            defyBtn.textContent = 'Équipage paré • Cap sur Davy Jones !';
+            defyBtn.classList.add('is-confirmed');
+            confirmBanner.classList.add('is-visible');
+          } catch (error) {
+            console.error('Erreur lors de la confirmation de l’équipage :', error);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
